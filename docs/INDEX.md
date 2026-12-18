@@ -38,6 +38,7 @@ In flight: Phase 1 wave 1 issues #3-#7 (queue #1). Open owner picks: C, D (`docs
 - 2026-12-18 Build in a free Shopify development store; paid plan only at launch (owner: "Free dev store", chat; relayed on #1).
 - 2026-12-18 Team keeps Duet and Google AI Studio (Gemini seat, now also a builder); captain assigns builder work across Codex, Duet, Muse and Gemini by usage capacity (owner: "keeping duet on as well as google ai studio. Use either or all depending on usage capacity", chat; relayed on #1).
 - 2026-12-18 Pick A: stack approved: Python 3.12 + FastAPI in Docker on Hetzner, Caddy; deps fastapi, uvicorn, python-multipart, pillow, numpy, opencv-python-headless, google-genai, httpx (owner: "approve the stack", chat; relayed on #1). Details: `docs/phase1-plan.md` section 1.
+- 2026-12-18 Dev-only tools pytest and ruff approved (owner: "Add pytest and ruff", chat; relayed on #1).
 - 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
 
 ## Open work
