@@ -20,7 +20,7 @@ Privacy: owner-held files (paintings, test photos, handoff mockup) live outside 
 ## State
 
 Shipped: nothing.
-In flight: Phase 1 plan awaiting owner picks A/B/C (`docs/phase1-plan.md` section 7). No code yet.
+In flight: Phase 1 plan awaiting owner picks A and C (B decided) (`docs/phase1-plan.md` section 7). No code yet.
 
 ## Rules (owner picks; dated; only these override the skill)
 
@@ -29,6 +29,7 @@ In flight: Phase 1 plan awaiting owner picks A/B/C (`docs/phase1-plan.md` sectio
 - 2026-12-18 Phase 1 before Phase 2; Phase 2 only after owner approves Phase 1; Phase 3 not now (`docs/brief.md`).
 - 2026-12-18 Ask before any paid service or new dependency beyond Gemini (`docs/brief.md` "How to work with the owner").
 - 2026-12-18 Gemini assessment prompt used as written; changes need owner approval (`docs/brief.md` Phase 1 item 4).
+- 2026-12-18 Pick B: corrections measure photo faults, not distance from fixed targets; replaces `docs/brief.md` Phase 1 item 2e (owner: "Measure photo faults", chat; relayed on #1). Method: `docs/phase1-plan.md` section 3.
 - 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
 
 ## Open work

@@ -1,7 +1,7 @@
 # Phase 1 plan: upload pipeline (draft, awaiting owner approval)
 
 Source brief: `docs/brief.md` (owner's words, redacted copy).
-Status: plan only. No code until the owner approves this plan and the open picks below.
+Status: plan only. No code until the owner answers the open picks below (A, C).
 
 ## 1. Stack (all new dependencies need owner approval)
 
@@ -73,7 +73,7 @@ Cause: fixed targets measure the painting, not the photo. A blue nocturne is "to
 by design. Worse, the accepted ones would be pushed up to 10% toward gray, which is the dulling the
 brief forbids.
 
-Proposed fix (needs owner pick): measure the photo's error, not the painting's character.
+Decided (owner pick B, 2026-12-18): measure the photo's error, not the painting's character.
 - White balance: gray-world on a ring of wall/frame just outside the corners, not on the canvas.
   If the ring is itself strongly coloured (or too small), make no white-balance change.
 - Brightness and contrast: measure faults, not distance from a target: highlight clipping, lifted
@@ -116,5 +116,5 @@ variable and skip when it is unset; the report is shared with the owner, not com
 ## 7. Open picks for the owner
 
 A. Approve the stack and dependency list in section 1.
-B. Measurement approach: fixed targets as in the brief, or "measure the photo" as in section 3.
+B. Decided 2026-12-18: measure photo faults (section 3).
 C. Hetzner server: domain/subdomain for the backend, and whether Docker is already installed.
