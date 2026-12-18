@@ -1,0 +1,1 @@
+(next) Backend scaffold: installable Python package, area folders, pytest + ruff gate steps, .env.example | files: backend/** .env.example .gitignore docs/workflow.json docs/CODEMAP.md | tests: backend/tests/*/test_import.py | shipped check: no

@@ -4,6 +4,13 @@
 - `AGENTS.md` — agent instructions; points to INDEX
 - `assets/` — data the site uses (no images; those are owner-held)
   - `assets/paintings.json` — manifest: 6 rooms, 16 paintings, titles, stories, sizes
+- `backend/` — Python backend (upload pipeline); install: pip install -e "backend[dev]"
+  - `backend/api/` — FastAPI app: upload page, upload endpoint, review pages
+  - `backend/assess/` — Gemini photo assessment; entry assess()
+  - `backend/pipeline/` — image pipeline: colour, crop, measure, cap; entry process()
+  - `backend/pyproject.toml` — dependencies, pytest and ruff settings
+  - `backend/shop/` — Shopify Admin API: create draft products; entry create_draft()
+  - `backend/tests/` — pytest suite, one folder per area; conftest has photos_dir fixture
 - `docs/` — project docs: brief, plan, index files
   - `docs/INDEX.md` — start here: settings, owner rules, state, pointers
   - `docs/log/` — one log fragment per PR
