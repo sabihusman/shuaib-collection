@@ -1,0 +1,1 @@
+(next) Crop: Gemini corners to pixels, Harris + sub-pixel refine preferring outer frame corner, perspective warp, 1200/1600 size rule | files: backend/pipeline/crop.py backend/tests/pipeline/test_crop.py | tests: backend/tests/pipeline (8 crop tests) | shipped check: no
