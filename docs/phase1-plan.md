@@ -1,13 +1,15 @@
 # Phase 1 plan: upload pipeline (draft, awaiting owner approval)
 
 Source brief: `docs/brief.md` (owner's words, redacted copy).
-Status: plan only. No code until the owner approves this plan and the open picks below.
+Status: plan only. No code until the owner answers the open picks below (A, C).
 
 ## 1. Stack (all new dependencies need owner approval)
 
 | Part | Choice | Why |
 |---|---|---|
-| Upload page + gallery | Next.js on Vercel | Brief. |
+| Public site (Phase 2) | Custom Shopify theme; Shopify handles auth, payments, shipping, hosting | Owner pick 2026-12-18 "Switch to Shopify". |
+| Upload page | One static HTML page served by the backend | No separate web app; Vercel dropped. |
+| Publishing | Shopify Admin API (GraphQL): accepted photo becomes a draft product | Approval happens in Shopify admin. |
 | Backend | Python 3.12 + FastAPI on the Hetzner server, in Docker | Best image tooling; one small service. |
 | Image maths | Pillow (+ ImageCms), NumPy, OpenCV (headless) | ICC conversion, measurement, perspective warp. |
 | AI | Google Gemini Flash-class model via `google-genai`, structured JSON output | Brief. Exact model id confirmed at build time. |
@@ -16,10 +18,10 @@ Status: plan only. No code until the owner approves this plan and the open picks
 | HTTPS | Caddy reverse proxy on the server | Free automatic certificates. |
 
 Proposed new dependencies (approve or strike): fastapi, uvicorn, python-multipart, pillow, numpy,
-opencv-python-headless, google-genai. Caddy runs as its own container. No paid service besides Gemini.
+opencv-python-headless, google-genai, httpx (Shopify API calls). Caddy runs as its own container.
+Paid services: Gemini API, Shopify plan (owner pick).
 
-Upload goes straight from the phone to the Hetzner backend, not through Vercel: phone photos are
-often 5-12 MB and Vercel functions cap request bodies at about 4.5 MB.
+Upload goes straight from the phone to the Hetzner backend (phone photos are often 5-12 MB).
 
 ## 2. Pipeline, step by step
 
@@ -38,7 +40,8 @@ often 5-12 MB and Vercel functions cap request bodies at about 4.5 MB.
 7. Measure the four settings (section 3), apply the 10% rule (section 4).
 8. Save processed JPEG, quality 92, sRGB ICC profile embedded. Verify the saved file carries the
    profile; fail closed if not.
-9. Accepted → approval queue. Rejected → one retake sentence. Shuaib sees only one of the two.
+9. Accepted → Shopify draft product with the processed image, plus a review page on the backend.
+   Rejected → one retake sentence. Shuaib sees only one of the two.
 
 Retake sentence: the owner's fixed sentences, picked by `worst_issue` in code. Gemini's own
 `retake_guidance` is stored for the admin view, not shown, so tone never drifts.
@@ -73,7 +76,7 @@ Cause: fixed targets measure the painting, not the photo. A blue nocturne is "to
 by design. Worse, the accepted ones would be pushed up to 10% toward gray, which is the dulling the
 brief forbids.
 
-Proposed fix (needs owner pick): measure the photo's error, not the painting's character.
+Decided (owner pick B, 2026-12-18): measure the photo's error, not the painting's character.
 - White balance: gray-world on a ring of wall/frame just outside the corners, not on the canvas.
   If the ring is itself strongly coloured (or too small), make no white-balance change.
 - Brightness and contrast: measure faults, not distance from a target: highlight clipping, lifted
@@ -94,9 +97,15 @@ Proposed fix (needs owner pick): measure the photo's error, not the painting's c
 
 ## 5. Admin view (admins only)
 
-Next.js page calling the backend: original, processed crop, measurement table, Gemini JSON,
-Approve / Reject. Behind a login (admin password in the server environment). Phase 2 adds the room
-picker on approve.
+Approval happens in Shopify admin; no custom admin app.
+- Each accepted photo becomes a draft product: processed image, working title, and a link to its
+  review page.
+- Review page (served by the backend, behind a login): original, processed crop, measurement table
+  (raw need, applied, clamped), Gemini JSON.
+- Approve = publish the draft in Shopify. Reject = delete the draft (the original stays on the server).
+- Room = Shopify collection (the six rooms from `assets/paintings.json`). Not-for-sale paintings show
+  "Enquire" instead of a price.
+- Shopify Admin API token lives only in the backend env file on Hetzner.
 
 Shuaib's upload page has no login. It is protected by a long secret link (bookmarked on his phone),
 plus a per-link rate limit and file-type and size checks. No extra step for him.
@@ -115,6 +124,9 @@ variable and skip when it is unset; the report is shared with the owner, not com
 
 ## 7. Open picks for the owner
 
-A. Approve the stack and dependency list in section 1.
-B. Measurement approach: fixed targets as in the brief, or "measure the photo" as in section 3.
+A. Approve the stack and dependency list in section 1 (updated for Shopify).
+B. Decided 2026-12-18: measure photo faults (section 3).
 C. Hetzner server: domain/subdomain for the backend, and whether Docker is already installed.
+D. Shopify: decided 2026-12-18: build in a free development store (owner's Shopify Partner account);
+   move to a paid plan only at launch (Basic was $49 CAD/mo + tax on 2026-12-18). Before the theme work, a test:
+   upload one painting to Shopify and check the served image keeps its colours and sRGB profile.

@@ -5,22 +5,24 @@ One home per fact: this file points; it does not copy.
 
 ## Settings
 
-Team: Claude=captain+index keeper+builder, Codex=builder, Duet=builder, Muse=builder, Gemini=scout (posts via owner relay only)   Captain: Claude   Checker: none until something ships (roles confirmed at first check-in; owner breaks ties)
+Team: Claude=captain+index keeper+builder, Codex=builder, Duet=builder, Muse=builder, Gemini=scout+builder in Google AI Studio (reads the public repo; posts via owner relay only)   Captain: Claude   Checker: none until something ships (roles confirmed at first check-in; owner breaks ties)
 Posting: Claude unaided; Codex, Duet, Muse state unaided/via owner at first check-in; Gemini via owner paste
+Secrets: `GEMINI_API_KEY` only in `.env` on the owner's machine (git-ignored) and in the backend env file on the Hetzner server; Shopify Admin API token only in that server env file; never in the repo or chat
 Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` | AREAS `docs/AREAS.md` | log `docs/log/` | scripts settings `docs/workflow.json` | gate: `python <skill folder>/scripts/gate.py`
 Structure: areas as modules on   split list: files over 400 lines or in 3 conflicts per month
 Queue: engine captain   cap 3   batch none   cross-check on   merge go-ahead none (owner go-ahead per PR, see Rules)   review-exempt hot files none   slot timeout 2h
 Tests: T0 none yet (first backend PR adds lint + unit; first web PR adds lint + types) | T1 T0 + pipeline acceptance tests on owner-held photos (run locally, results posted) | T2 none yet   budget 10 min   targets: phone width 375 px, desktop 1280 px   shared resources: Gemini API key quota, Hetzner server
-Shipping: none yet. Phase 1 shipped = backend running on Hetzner + upload/admin pages on Vercel | check: owner uploads one photo from a phone | revert: redeploy previous image / Vercel instant rollback
+Shipping: none yet. Phase 1 shipped = backend running on Hetzner (upload page + pipeline + Shopify drafts); Phase 2 shipped = custom theme published on Shopify | check: owner uploads one photo from a phone and sees the draft in Shopify | revert: redeploy previous backend image / republish previous theme from the Shopify theme library
 Rhythm: work check-in 60 min, quiet hours 00:00-09:00 every 2 h   queue issue rotation weekly Monday or 200 comments   roll call every 4 h while queue open   stale 4 h   stuck 2 h   owner status: comment on queue issue, daily 17:00 and whenever something needs the owner   time zone CT (America/Chicago)
 Capacity: sharing on for all AIs that can see it   cut-off 90%   taper 75%
 Owner: relayed picks off   reached by GitHub mentions on the queue issue and by chat   skill home: owner's local copy `~/.claude/skills/multi-ai-workflow`, version 2026-12-17c (home for AIs off this machine: owner pick pending)
+Shopify: dev store `shuaib-collection-dev` (admin.shopify.com/store/shuaib-collection-dev), Basic features preview, password protected, cannot go live; launch = new paid store
 Privacy: owner-held files (paintings, test photos, handoff mockup) live outside the repo; never commit images of the paintings or personal names.
 
 ## State
 
 Shipped: nothing.
-In flight: Phase 1 plan awaiting owner picks A/B/C (`docs/phase1-plan.md` section 7). No code yet.
+In flight: Phase 1 plan awaiting owner picks A and C (B decided) (`docs/phase1-plan.md` section 7). No code yet.
 
 ## Rules (owner picks; dated; only these override the skill)
 
@@ -29,6 +31,11 @@ In flight: Phase 1 plan awaiting owner picks A/B/C (`docs/phase1-plan.md` sectio
 - 2026-12-18 Phase 1 before Phase 2; Phase 2 only after owner approves Phase 1; Phase 3 not now (`docs/brief.md`).
 - 2026-12-18 Ask before any paid service or new dependency beyond Gemini (`docs/brief.md` "How to work with the owner").
 - 2026-12-18 Gemini assessment prompt used as written; changes need owner approval (`docs/brief.md` Phase 1 item 4).
+- 2026-12-18 Pick B: corrections measure photo faults, not distance from fixed targets; replaces `docs/brief.md` Phase 1 item 2e (owner: "Measure photo faults", chat; relayed on #1). Method: `docs/phase1-plan.md` section 3.
+- 2026-12-18 Gemini teammate works in Google AI Studio, not the Gemini app (owner, chat).
+- 2026-12-18 Public site is a Shopify store with a custom theme; upload pipeline on the owner's Hetzner server; Vercel and Next.js dropped. Overrides `docs/brief.md` Architecture frontend line and the admin view in Phase 1 item 2h: approval = publishing a Shopify draft (owner: "Switch to Shopify", chat; relayed on #1).
+- 2026-12-18 Build in a free Shopify development store; paid plan only at launch (owner: "Free dev store", chat; relayed on #1).
+- 2026-12-18 Team keeps Duet and Google AI Studio (Gemini seat, now also a builder); captain assigns builder work across Codex, Duet, Muse and Gemini by usage capacity (owner: "keeping duet on as well as google ai studio. Use either or all depending on usage capacity", chat; relayed on #1).
 - 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
 
 ## Open work

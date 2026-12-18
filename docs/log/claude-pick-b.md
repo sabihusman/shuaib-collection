@@ -1,0 +1,1 @@
+(next) Record owner picks: B (measure photo faults), Gemini in AI Studio, Shopify store + Hetzner pipeline (Vercel dropped), key locations | files: docs/INDEX.md docs/phase1-plan.md docs/AREAS.md docs/workflow.json | tests: none | shipped check: no

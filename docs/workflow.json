@@ -1,7 +1,7 @@
 {
   "source_roots": [
     "backend/**",
-    "web/**",
+    "theme/**",
     "deploy/**"
   ],
   "codemap": {
@@ -18,7 +18,6 @@
       "AGENTS.md",
       "assets/paintings.json",
       "backend/pyproject.toml",
-      "web/package.json",
       "deploy/compose.yaml"
     ]
   },
