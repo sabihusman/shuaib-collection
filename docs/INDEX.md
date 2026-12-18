@@ -1,0 +1,43 @@
+# INDEX: The Shuaib Collection
+
+Read order: `AGENTS.md` → the skill (`multi-ai-workflow`) → this file → queue issue body (#1).
+One home per fact: this file points; it does not copy.
+
+## Settings
+
+Team: Claude=captain+index keeper+builder, Codex=builder, Duet=builder, Muse=builder, Gemini=scout (posts via owner relay only)   Captain: Claude   Checker: none until something ships (roles confirmed at first check-in; owner breaks ties)
+Posting: Claude unaided; Codex, Duet, Muse state unaided/via owner at first check-in; Gemini via owner paste
+Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` | AREAS `docs/AREAS.md` | log `docs/log/` | scripts settings `docs/workflow.json` | gate: `python <skill folder>/scripts/gate.py`
+Structure: areas as modules on   split list: files over 400 lines or in 3 conflicts per month
+Queue: engine captain   cap 3   batch none   cross-check on   merge go-ahead none (owner go-ahead per PR, see Rules)   review-exempt hot files none   slot timeout 2h
+Tests: T0 none yet (first backend PR adds lint + unit; first web PR adds lint + types) | T1 T0 + pipeline acceptance tests on owner-held photos (run locally, results posted) | T2 none yet   budget 10 min   targets: phone width 375 px, desktop 1280 px   shared resources: Gemini API key quota, Hetzner server
+Shipping: none yet. Phase 1 shipped = backend running on Hetzner + upload/admin pages on Vercel | check: owner uploads one photo from a phone | revert: redeploy previous image / Vercel instant rollback
+Rhythm: work check-in 60 min, quiet hours 00:00-09:00 every 2 h   queue issue rotation weekly Monday or 200 comments   roll call every 4 h while queue open   stale 4 h   stuck 2 h   owner status: comment on queue issue, daily 17:00 and whenever something needs the owner   time zone CT (America/Chicago)
+Capacity: sharing on for all AIs that can see it   cut-off 90%   taper 75%
+Owner: relayed picks off   reached by GitHub mentions on the queue issue and by chat   skill home: owner's local copy `~/.claude/skills/multi-ai-workflow`, version 2026-12-17c (home for AIs off this machine: owner pick pending)
+Privacy: owner-held files (paintings, test photos, handoff mockup) live outside the repo; never commit images of the paintings or personal names.
+
+## State
+
+Shipped: nothing.
+In flight: Phase 1 plan awaiting owner picks A/B/C (`docs/phase1-plan.md` section 7). No code yet.
+
+## Rules (owner picks; dated; only these override the skill)
+
+- 2026-12-18 Owner brief hard rules apply in full: `docs/brief.md` "Hard rules".
+- 2026-12-18 No merge without the owner's explicit go-ahead per PR (`docs/brief.md` "Hard rules").
+- 2026-12-18 Phase 1 before Phase 2; Phase 2 only after owner approves Phase 1; Phase 3 not now (`docs/brief.md`).
+- 2026-12-18 Ask before any paid service or new dependency beyond Gemini (`docs/brief.md` "How to work with the owner").
+- 2026-12-18 Gemini assessment prompt used as written; changes need owner approval (`docs/brief.md` Phase 1 item 4).
+- 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
+
+## Open work
+
+- Queue issue: #1 (live state in its body).
+- Owner picks: `docs/phase1-plan.md` section 7.
+
+## Reference
+
+- Brief (redacted): `docs/brief.md`
+- Phase 1 plan: `docs/phase1-plan.md`
+- Painting manifest: `assets/paintings.json`

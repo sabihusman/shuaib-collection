@@ -1,0 +1,72 @@
+{
+  "source_roots": [
+    "backend/**",
+    "web/**",
+    "deploy/**"
+  ],
+  "codemap": {
+    "depth": 2,
+    "exclude": [
+      ".git/**",
+      "node_modules/**",
+      ".next/**",
+      ".venv/**",
+      "private/**",
+      "**/__pycache__/**"
+    ],
+    "key_files": [
+      "AGENTS.md",
+      "assets/paintings.json",
+      "backend/pyproject.toml",
+      "web/package.json",
+      "deploy/compose.yaml"
+    ]
+  },
+  "gate": {
+    "steps": [
+      {
+        "name": "json",
+        "run": "python -c \"import json;[json.load(open(f,encoding='utf-8')) for f in ('assets/paintings.json','docs/workflow.json')]\"",
+        "tier": 0
+      }
+    ]
+  },
+  "queue": {
+    "issue": 1,
+    "ais": [
+      {
+        "name": "Claude",
+        "branch_prefixes": [
+          "claude-"
+        ]
+      },
+      {
+        "name": "Codex",
+        "branch_prefixes": [
+          "codex-"
+        ]
+      },
+      {
+        "name": "Duet",
+        "branch_prefixes": [
+          "duet-"
+        ]
+      },
+      {
+        "name": "Muse",
+        "branch_prefixes": [
+          "muse-"
+        ]
+      },
+      {
+        "name": "Gemini",
+        "branch_prefixes": [
+          "gemini-"
+        ]
+      }
+    ],
+    "captain": "Claude",
+    "stale_hours": 4,
+    "stuck_hours": 2
+  }
+}

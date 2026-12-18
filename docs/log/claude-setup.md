@@ -1,0 +1,1 @@
+(next) Workflow setup: INDEX, AREAS, CODEMAP, AGENTS.md, workflow.json, queue issue #1 | files: AGENTS.md CLAUDE.md docs/INDEX.md docs/AREAS.md docs/CODEMAP.md docs/workflow.json | tests: none | shipped check: no
