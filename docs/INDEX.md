@@ -8,14 +8,15 @@ One home per fact: this file points; it does not copy.
 Team: Claude=captain+index keeper+builder, Codex=builder, Duet=builder, Muse=builder, Gemini=scout+builder in Google AI Studio (reads the public repo; posts via owner relay only)   Captain: Claude   Checker: none until something ships (roles confirmed at first check-in; owner breaks ties)
 Posting: Claude unaided; Codex, Duet, Muse state unaided/via owner at first check-in; Gemini via owner paste
 Secrets: `GEMINI_API_KEY` only in `.env` on the owner's machine (git-ignored) and in the backend env file on the Hetzner server; Shopify Admin API token only in that server env file; never in the repo or chat
-Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` | AREAS `docs/AREAS.md` | log `docs/log/` | scripts settings `docs/workflow.json` | gate: `python <skill folder>/scripts/gate.py`
+Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` | AREAS `docs/AREAS.md` | log `docs/log/` | scripts settings `docs/workflow.json` | gate: `python .claude/skills/multi-ai-workflow/scripts/gate.py` (backend venv first on PATH)
 Structure: areas as modules on   split list: files over 400 lines or in 3 conflicts per month
 Queue: engine captain   cap 3   batch none   cross-check on   merge go-ahead none (owner go-ahead per PR, see Rules)   review-exempt hot files none   slot timeout 2h
 Tests: T0 none yet (first backend PR adds lint + unit; first web PR adds lint + types) | T1 T0 + pipeline acceptance tests on owner-held photos (run locally, results posted) | T2 none yet   budget 10 min   targets: phone width 375 px, desktop 1280 px   shared resources: Gemini API key quota, Hetzner server
 Shipping: none yet. Phase 1 shipped = backend running on Hetzner (upload page + pipeline + Shopify drafts); Phase 2 shipped = custom theme published on Shopify | check: owner uploads one photo from a phone and sees the draft in Shopify | revert: redeploy previous backend image / republish previous theme from the Shopify theme library
 Rhythm: work check-in 60 min, quiet hours 00:00-09:00 every 2 h   queue issue rotation weekly Monday or 200 comments   roll call every 4 h while queue open   stale 4 h   stuck 2 h   owner status: comment on queue issue, daily 17:00 and whenever something needs the owner   time zone CT (America/Chicago)
+CI runners: none (public repo: GitHub's machines only, never a self-hosted runner; no CI workflows yet)
 Capacity: sharing on for all AIs that can see it   cut-off 90%   taper 75%
-Owner: relayed picks off   reached by GitHub mentions on the queue issue and by chat   skill home: owner's local copy `~/.claude/skills/multi-ai-workflow`, version 2026-12-17c (home for AIs off this machine: owner pick pending)
+Owner: relayed picks off   reached by GitHub mentions on the queue issue and by chat   skill home: `.claude/skills/multi-ai-workflow/` in this repo, version 2026-12-18a (exact copy of the owner's release; the owner's local copy matches)
 Shopify: dev store `shuaib-collection-dev` (admin.shopify.com/store/shuaib-collection-dev), Basic features preview, password protected, cannot go live; launch = new paid store
 Privacy: owner-held files (paintings, test photos, handoff mockup) live outside the repo; never commit images of the paintings or personal names.
 

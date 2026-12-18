@@ -1,0 +1,1 @@
+(next) Skill 2026-12-18a in repo at .claude/skills/multi-ai-workflow (exact copy of owner release); INDEX skill home, gate path, CI runners none | files: .claude/skills/multi-ai-workflow/** docs/INDEX.md docs/workflow.json | tests: gate | shipped check: no
