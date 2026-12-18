@@ -14,3 +14,4 @@ Thumbs.db
 
 # Owner-held files: paintings, test photos, handoff mockup. Never commit.
 private/
+*.egg-info/

@@ -27,6 +27,22 @@
         "name": "json",
         "run": "python -c \"import json;[json.load(open(f,encoding='utf-8')) for f in ('assets/paintings.json','docs/workflow.json')]\"",
         "tier": 0
+      },
+      {
+        "name": "ruff",
+        "run": "python -m ruff check backend",
+        "tier": 0,
+        "when": [
+          "backend/**"
+        ]
+      },
+      {
+        "name": "unit",
+        "run": "python -m pytest -q {tests}",
+        "tier": 0,
+        "when": [
+          "backend/**"
+        ]
       }
     ]
   },
