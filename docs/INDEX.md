@@ -33,6 +33,7 @@ In flight: Phase 1 plan awaiting owner picks A and C (B decided) (`docs/phase1-p
 - 2026-12-18 Pick B: corrections measure photo faults, not distance from fixed targets; replaces `docs/brief.md` Phase 1 item 2e (owner: "Measure photo faults", chat; relayed on #1). Method: `docs/phase1-plan.md` section 3.
 - 2026-12-18 Gemini teammate works in Google AI Studio, not the Gemini app (owner, chat).
 - 2026-12-18 Public site is a Shopify store with a custom theme; upload pipeline on the owner's Hetzner server; Vercel and Next.js dropped. Overrides `docs/brief.md` Architecture frontend line and the admin view in Phase 1 item 2h: approval = publishing a Shopify draft (owner: "Switch to Shopify", chat; relayed on #1).
+- 2026-12-18 Build in a free Shopify development store; paid plan only at launch (owner: "Free dev store", chat; relayed on #1).
 - 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
 
 ## Open work

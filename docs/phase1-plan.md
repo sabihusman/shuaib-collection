@@ -127,5 +127,6 @@ variable and skip when it is unset; the report is shared with the owner, not com
 A. Approve the stack and dependency list in section 1 (updated for Shopify).
 B. Decided 2026-12-18: measure photo faults (section 3).
 C. Hetzner server: domain/subdomain for the backend, and whether Docker is already installed.
-D. Shopify: owner signs up for a plan (pricing checked first). Before the theme work, a test:
+D. Shopify: decided 2026-12-18: build in a free development store (owner's Shopify Partner account);
+   move to a paid plan only at launch (Basic was $49 CAD/mo + tax on 2026-12-18). Before the theme work, a test:
    upload one painting to Shopify and check the served image keeps its colours and sRGB profile.
