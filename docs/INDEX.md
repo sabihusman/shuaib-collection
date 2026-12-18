@@ -5,8 +5,9 @@ One home per fact: this file points; it does not copy.
 
 ## Settings
 
-Team: Claude=captain+index keeper+builder, Codex=builder, Duet=builder, Muse=builder, Gemini=scout (posts via owner relay only)   Captain: Claude   Checker: none until something ships (roles confirmed at first check-in; owner breaks ties)
+Team: Claude=captain+index keeper+builder, Codex=builder, Duet=builder, Muse=builder, Gemini=scout in Google AI Studio (reads the public repo; posts via owner relay only)   Captain: Claude   Checker: none until something ships (roles confirmed at first check-in; owner breaks ties)
 Posting: Claude unaided; Codex, Duet, Muse state unaided/via owner at first check-in; Gemini via owner paste
+Secrets: `GEMINI_API_KEY` only in `.env` on the owner's machine (git-ignored) and in the backend env file on the Hetzner server; never on Vercel, in the repo, or in chat
 Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` | AREAS `docs/AREAS.md` | log `docs/log/` | scripts settings `docs/workflow.json` | gate: `python <skill folder>/scripts/gate.py`
 Structure: areas as modules on   split list: files over 400 lines or in 3 conflicts per month
 Queue: engine captain   cap 3   batch none   cross-check on   merge go-ahead none (owner go-ahead per PR, see Rules)   review-exempt hot files none   slot timeout 2h
@@ -30,6 +31,8 @@ In flight: Phase 1 plan awaiting owner picks A and C (B decided) (`docs/phase1-p
 - 2026-12-18 Ask before any paid service or new dependency beyond Gemini (`docs/brief.md` "How to work with the owner").
 - 2026-12-18 Gemini assessment prompt used as written; changes need owner approval (`docs/brief.md` Phase 1 item 4).
 - 2026-12-18 Pick B: corrections measure photo faults, not distance from fixed targets; replaces `docs/brief.md` Phase 1 item 2e (owner: "Measure photo faults", chat; relayed on #1). Method: `docs/phase1-plan.md` section 3.
+- 2026-12-18 Gemini teammate works in Google AI Studio, not the Gemini app (owner, chat).
+- 2026-12-18 Hosting: frontend on the owner's Vercel, backend on the owner's Hetzner server (owner, chat; matches `docs/brief.md` Architecture).
 - 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
 
 ## Open work

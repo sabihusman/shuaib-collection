@@ -1,1 +1,1 @@
-(next) Record owner pick B (measure photo faults) in INDEX Rules and plan | files: docs/INDEX.md docs/phase1-plan.md | tests: none | shipped check: no
+(next) Record owner picks: B (measure photo faults), Gemini in AI Studio, Vercel + Hetzner hosting, key locations | files: docs/INDEX.md docs/phase1-plan.md | tests: none | shipped check: no
