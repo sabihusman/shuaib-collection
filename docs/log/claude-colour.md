@@ -1,0 +1,1 @@
+(next) Colour: load_srgb (EXIF orientation, ICC to sRGB, fail closed on bad profiles) and save_srgb_jpeg (sRGB profile embedded and verified, 4:4:4) | files: backend/pipeline/colour.py backend/tests/pipeline/test_colour.py | tests: backend/tests/pipeline (10 colour tests incl. Display P3 case) | shipped check: no
