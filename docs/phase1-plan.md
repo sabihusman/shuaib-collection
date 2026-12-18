@@ -1,7 +1,7 @@
 # Phase 1 plan: upload pipeline (draft, awaiting owner approval)
 
 Source brief: `docs/brief.md` (owner's words, redacted copy).
-Status: plan only. No code until the owner answers the open picks below (A, C).
+Status: approved for build (picks A, B). Open picks: C, D.
 
 ## 1. Stack (all new dependencies need owner approval)
 
@@ -124,7 +124,7 @@ variable and skip when it is unset; the report is shared with the owner, not com
 
 ## 7. Open picks for the owner
 
-A. Approve the stack and dependency list in section 1 (updated for Shopify).
+A. Decided 2026-12-18: stack and dependency list in section 1 approved.
 B. Decided 2026-12-18: measure photo faults (section 3).
 C. Hetzner server: domain/subdomain for the backend, and whether Docker is already installed.
 D. Shopify: decided 2026-12-18: build in a free development store (owner's Shopify Partner account);
