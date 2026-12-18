@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+storage/
+*.sqlite
+.vercel/
+.DS_Store
+Thumbs.db
+
+# Owner-held files: paintings, test photos, handoff mockup. Never commit.
+private/

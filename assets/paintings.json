@@ -1,0 +1,186 @@
+{
+  "collection": "The Shuaib Collection",
+  "artist": "Shuaib",
+  "rooms": [
+    {
+      "name": "Land & Water",
+      "intro": "Where the collection breathes: rivers, ponds, lakes and the sea.",
+      "paintings": [
+        {
+          "file": "DSC04260.jpg",
+          "title": "The Forest Stream",
+          "story": "A rocky brook picks its way down through dark evergreens and settles into a still pool. Nothing here is hurried: the water, the trees and the pale northern light all seem to be holding their breath. The classical landscape at its most assured, and the collection's front door.",
+          "width": 1600,
+          "height": 1193,
+          "orientation": "landscape",
+          "aspect": 1.341
+        },
+        {
+          "file": "DSC04283.jpg",
+          "title": "The Palm Pond",
+          "story": "Heat and shade in one frame. Palm trunks stand in black silhouette while the pond between them burns with reflected light, every ripple a dab of white and green. Stand here a moment and you can almost hear the insects.",
+          "width": 1600,
+          "height": 1136,
+          "orientation": "landscape",
+          "aspect": 1.408
+        },
+        {
+          "file": "DSC04251.jpg",
+          "title": "The Hidden Deer",
+          "story": "Grey pines double themselves in water so still it reads as mist. Only when you lean in do you find them: two small deer at the far shore, almost lost in the weather. The painting that rewards the visitor who slows down.",
+          "width": 1600,
+          "height": 1280,
+          "orientation": "landscape",
+          "aspect": 1.25
+        },
+        {
+          "file": "DSC04236.jpg",
+          "title": "Drifters",
+          "story": "Five jellyfish rise through an indigo depth, their bells lit from within like paper lanterns. They have no destination, and the painting loves them for it: a meditation on going where the current goes.",
+          "width": 1590,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.994
+        }
+      ]
+    },
+    {
+      "name": "Night & Winter",
+      "intro": "Blue-black paintings for the cold half of the year.",
+      "paintings": [
+        {
+          "file": "DSC04290.jpg",
+          "title": "The Old Bridge at Night",
+          "story": "A stone town sleeps above a great arch while, below, two figures lead a horse across a strip of moonlit ground. Signed and dated 2014, it is the collection's nocturne: part memory, part dream of an older world.",
+          "width": 1256,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.785
+        },
+        {
+          "file": "DSC04266.jpg",
+          "title": "Snowfall on a Quiet Street",
+          "story": "A residential street under fresh snow, houses dark, cars buried to their windowsills, one bare tree holding the moon in its branches. Anyone who has lived through a Canadian winter knows this exact silence.",
+          "width": 1600,
+          "height": 1202,
+          "orientation": "landscape",
+          "aspect": 1.331
+        },
+        {
+          "file": "DSC04286.jpg",
+          "title": "The Frozen Pond",
+          "story": "Two birdhouses hang empty over a pond locked in early ice, the woods around them gone violet with dusk. The birds have left; the houses remain, kept ready. A painting about waiting, and about keeping a place for what returns.",
+          "width": 1271,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.794
+        }
+      ]
+    },
+    {
+      "name": "The Garden",
+      "intro": "Small paintings, closely looked at.",
+      "paintings": [
+        {
+          "file": "DSC04252.jpg",
+          "title": "The Red Rose",
+          "story": "One rose, deep red, holds the centre of a restless green thicket. Everything around it moves; the rose does not. The simplest composition in the collection, and one of the hardest to look away from.",
+          "width": 1600,
+          "height": 1258,
+          "orientation": "landscape",
+          "aspect": 1.272
+        },
+        {
+          "file": "DSC04248.jpg",
+          "title": "Bells in the Shade",
+          "story": "Two fritillary bells bow their heads in the shade, chequered orange-brown petals under white hoods. A portrait of a flower that prefers not to be noticed, painted by someone who noticed it anyway.",
+          "width": 1258,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.786
+        }
+      ]
+    },
+    {
+      "name": "Horses",
+      "intro": "Speed, mist and white coats.",
+      "paintings": [
+        {
+          "file": "DSC04239.jpg",
+          "title": "The Final Bend",
+          "story": "Four horses come off the bend in a spray of kicked-up track, the jockeys' colours (teal, yellow, red) the only sharp notes in a blue haze. You can hear the hooves. The race is not decided, and the painting refuses to decide it.",
+          "width": 1600,
+          "height": 1597,
+          "orientation": "landscape",
+          "aspect": 1.002
+        },
+        {
+          "file": "DSC04245.jpg",
+          "title": "White Horses over the Stone Wall",
+          "story": "Two white horses materialise out of a marbled blue mist above a wall of his signature stones. Dream logic: the horses are calm, the wall is solid, and the meeting of the two is the picture.",
+          "width": 1588,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.993
+        },
+        {
+          "file": "DSC04289.jpg",
+          "title": "The White Horse",
+          "story": "A white horse turns its head to meet your eye, mane swept back, against a violet ground scattered like stars. Painted with the confidence of a portrait sitting; the collection's most direct gaze.",
+          "width": 1249,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.781
+        }
+      ]
+    },
+    {
+      "name": "The Stones",
+      "intro": "His signature: the river stone, painted one by one.",
+      "paintings": [
+        {
+          "file": "DSC04275.jpg",
+          "title": "The Vortex",
+          "story": "Hundreds of river stones, each one individually painted, spiral into a dark centre. His signature obsession at full strength: patience turned into weather, a whirlpool you fall into slowly.",
+          "width": 1189,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.743
+        },
+        {
+          "file": "DSC04244.jpg",
+          "title": "Riverbed",
+          "story": "A bed of smooth grey stones runs along the bottom of the canvas; above it, smoke and marble drift where the sky should be. Earth below, weather above, and a hard straight line between the two worlds.",
+          "width": 1580,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.988
+        }
+      ]
+    },
+    {
+      "name": "Quiet Rooms",
+      "intro": "Inside the house, at the end of the visit.",
+      "paintings": [
+        {
+          "file": "DSC04282.jpg",
+          "title": "The Cat on the Piano",
+          "story": "A black-and-white cat sits on the closed lid of an upright piano, between a peace lily and the brass lamp, listening to a house that has gone quiet. The most intimate painting in the collection, and for many visitors the one they will remember.",
+          "width": 1589,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.993
+        },
+        {
+          "file": "DSC04288.jpg",
+          "title": "Stillness",
+          "story": "A woman sits cross-legged in white, eyes closed, rendered entirely in blues, as if the room itself were underwater. The collection's only portrait of a person, placed last: after the rivers, races and winters, this is where the visit comes to rest.",
+          "width": 1353,
+          "height": 1600,
+          "orientation": "portrait",
+          "aspect": 0.846
+        }
+      ]
+    }
+  ]
+}
