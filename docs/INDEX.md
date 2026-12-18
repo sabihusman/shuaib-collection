@@ -5,8 +5,8 @@ One home per fact: this file points; it does not copy.
 
 ## Settings
 
-Team: Claude=captain+index keeper+builder, Codex=builder, Muse=builder, Gemini=scout in Google AI Studio (reads the public repo; posts via owner relay only)   Captain: Claude   Checker: none until something ships (roles confirmed at first check-in; owner breaks ties)
-Posting: Claude unaided; Codex, Muse state unaided/via owner at first check-in; Gemini via owner paste
+Team: Claude=captain+index keeper+builder, Codex=builder, Duet=builder, Muse=builder, Gemini=scout+builder in Google AI Studio (reads the public repo; posts via owner relay only)   Captain: Claude   Checker: none until something ships (roles confirmed at first check-in; owner breaks ties)
+Posting: Claude unaided; Codex, Duet, Muse state unaided/via owner at first check-in; Gemini via owner paste
 Secrets: `GEMINI_API_KEY` only in `.env` on the owner's machine (git-ignored) and in the backend env file on the Hetzner server; Shopify Admin API token only in that server env file; never in the repo or chat
 Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` | AREAS `docs/AREAS.md` | log `docs/log/` | scripts settings `docs/workflow.json` | gate: `python <skill folder>/scripts/gate.py`
 Structure: areas as modules on   split list: files over 400 lines or in 3 conflicts per month
@@ -35,7 +35,7 @@ In flight: Phase 1 plan awaiting owner picks A and C (B decided) (`docs/phase1-p
 - 2026-12-18 Gemini teammate works in Google AI Studio, not the Gemini app (owner, chat).
 - 2026-12-18 Public site is a Shopify store with a custom theme; upload pipeline on the owner's Hetzner server; Vercel and Next.js dropped. Overrides `docs/brief.md` Architecture frontend line and the admin view in Phase 1 item 2h: approval = publishing a Shopify draft (owner: "Switch to Shopify", chat; relayed on #1).
 - 2026-12-18 Build in a free Shopify development store; paid plan only at launch (owner: "Free dev store", chat; relayed on #1).
-- 2026-12-18 Duet removed from the team (owner: "replace duet with google ai studio", chat; relayed on #1).
+- 2026-12-18 Team keeps Duet and Google AI Studio (Gemini seat, now also a builder); captain assigns builder work across Codex, Duet, Muse and Gemini by usage capacity (owner: "keeping duet on as well as google ai studio. Use either or all depending on usage capacity", chat; relayed on #1).
 - 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
 
 ## Open work

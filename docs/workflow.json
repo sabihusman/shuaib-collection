@@ -46,6 +46,12 @@
         ]
       },
       {
+        "name": "Duet",
+        "branch_prefixes": [
+          "duet-"
+        ]
+      },
+      {
         "name": "Muse",
         "branch_prefixes": [
           "muse-"
