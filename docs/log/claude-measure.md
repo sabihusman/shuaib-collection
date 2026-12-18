@@ -1,0 +1,1 @@
+(next) Measure photo faults (wall ring WB, exposure-agreed brightness, darkest-channel haze, residual vibrancy) and the 10% cap | files: backend/pipeline/measure.py backend/pipeline/cap.py backend/tests/pipeline/test_measure.py backend/tests/pipeline/test_cap.py | tests: backend/tests/pipeline (13, incl. 16-painting calibration) | shipped check: no
