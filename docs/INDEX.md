@@ -16,6 +16,7 @@ Shipping: none yet. Phase 1 shipped = backend running on Hetzner (upload page + 
 Rhythm: work check-in 60 min, quiet hours 00:00-09:00 every 2 h   queue issue rotation weekly Monday or 200 comments   roll call every 4 h while queue open   stale 4 h   stuck 2 h   owner status: comment on queue issue, daily 17:00 and whenever something needs the owner   time zone CT (America/Chicago)
 Capacity: sharing on for all AIs that can see it   cut-off 90%   taper 75%
 Owner: relayed picks off   reached by GitHub mentions on the queue issue and by chat   skill home: owner's local copy `~/.claude/skills/multi-ai-workflow`, version 2026-12-17c (home for AIs off this machine: owner pick pending)
+Shopify: dev store `shuaib-collection-dev` (admin.shopify.com/store/shuaib-collection-dev), Basic features preview, password protected, cannot go live; launch = new paid store
 Privacy: owner-held files (paintings, test photos, handoff mockup) live outside the repo; never commit images of the paintings or personal names.
 
 ## State
