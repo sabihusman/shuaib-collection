@@ -1,0 +1,39 @@
+{
+  "_comment": "Copy to docs/workflow.json and edit. Every key is optional; missing keys use the defaults in wf_common.py. Globs: ** spans folders, * stays in one, a trailing / means the whole folder.",
+  "base": "main",
+  "areas_file": "docs/AREAS.md",
+  "codemap_file": "docs/CODEMAP.md",
+  "docs_globs": ["docs/**", "**/*.md"],
+  "source_roots": ["src/**", "tests/**"],
+  "codemap": {
+    "depth": 2,
+    "exclude": [".git/**", "node_modules/**", "dist/**", "build/**", "coverage/**"],
+    "key_files": ["package.json", "src/main.*"]
+  },
+  "gate": {
+    "steps": [
+      {"name": "format", "run": "npx prettier --check {files}", "tier": 0, "when": ["src/**", "tests/**"]},
+      {"name": "types", "run": "npx tsc --noEmit", "tier": 0},
+      {"name": "unit", "run": "npm test -- --silent", "tier": 0},
+      {"name": "e2e", "run": "npx playwright test {tests}", "tier": 1, "timeout": 900},
+      {"name": "full", "run": "npx playwright test", "tier": 2}
+    ]
+  },
+  "queue": {
+    "issue": 1,
+    "standing_issues": [],
+    "ais": ["Lead", "Builder-2", {"name": "Checker", "branch_prefixes": ["chk-"]}],
+    "cap": 3,
+    "size_lines": 400,
+    "stale_hours": 4,
+    "stuck_hours": 2,
+    "gate_budget_min": 10,
+    "cutoff": 90,
+    "taper": 75,
+    "main_fix_labels": ["broken-main", "p0"],
+    "needs_owner_label": ["needs-owner"],
+    "owner_status_issue": null,
+    "captain": "Lead",
+    "slot_hours": 2
+  }
+}
