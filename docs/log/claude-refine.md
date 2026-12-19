@@ -1,0 +1,1 @@
+(next) Crop: corner moves kept only if the two edges then follow real image edges better; search window stays on Gemini point | files: backend/pipeline/crop.py backend/tests/pipeline/test_crop.py | tests: backend/tests/pipeline (9 crop tests) + live report, all paintings dE <= 1.12 | shipped check: no
