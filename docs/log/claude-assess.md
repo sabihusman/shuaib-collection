@@ -1,0 +1,1 @@
+(next) Assess: Gemini photo check with the owner prompt verbatim, JSON schema, validation, one retry, image models refused; default model gemini-3.8-flash | files: backend/assess/** backend/tests/assess/test_assess.py | tests: backend/tests/assess (19 offline + 1 live run on both test photos) | shipped check: no
