@@ -31,9 +31,18 @@ def test_applied_never_exceeds_the_cap():
 def test_small_needs_are_applied_in_full():
     m = Measurements(4.0, -3.0, 2.0, 0.0, {"wb_means": [0.5, 0.5, 0.52]})
     _, report = apply_capped(Image.new("RGB", (8, 8), (120, 120, 120)), m)
-    assert abs(report["wb"]["applied"] - 4.0) < 1e-6
+    assert report["wb"]["applied"] == 0  # owner pick "Option A": white balance never applied
     assert report["brightness"]["applied"] == -3.0
     assert report["contrast"]["applied"] == 2.0
+
+
+def test_white_balance_never_changes_pixels():
+    rng = np.random.default_rng(5)
+    arr = rng.integers(0, 256, (30, 30, 3), dtype=np.uint8)
+    m = Measurements(40.0, 0, 0, 0, {"wb_means": [0.4, 0.5, 0.7]})
+    out, report = apply_capped(Image.fromarray(arr, "RGB"), m)
+    assert np.abs(np.asarray(out, dtype=int) - arr).max() <= 1
+    assert report["wb"] == {"raw": 40.0, "applied": 0.0, "clamped": True}
 
 
 def test_no_change_leaves_pixels_alone():

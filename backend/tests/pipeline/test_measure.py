@@ -1,7 +1,6 @@
 import json
 
 import numpy as np
-import pytest
 from PIL import Image
 
 from pipeline.cap import apply_capped, over_cap
@@ -49,12 +48,13 @@ def test_no_fault_measures_near_zero():
         assert abs(value) <= 2, (name, value)
 
 
-def test_blue_cast_is_found_on_the_wall_and_capped():
+def test_blue_cast_is_found_on_the_wall_counted_but_not_applied():
     photo, crop = make_scene(cast=(1.0, 1.0, 1.15))
     m = run(photo, crop)
     assert 10 < m.wb_pct < 20
+    assert "wb" in over_cap(m)  # still counts toward the retake decision
     _, report = apply_capped(crop, m)
-    assert report["wb"]["applied"] == pytest.approx(10, abs=1e-6)
+    assert report["wb"]["applied"] == 0  # owner pick "Option A": never applied
     assert report["wb"]["clamped"]
 
 
