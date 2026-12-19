@@ -1,0 +1,1 @@
+(next) Acceptance report: python -m pipeline.report runs wall, table, 3 bad copies, 16 paintings through the live pipeline; HTML with before/after, measurements, CIEDE2000 | files: backend/pipeline/report.py backend/tests/pipeline/test_report.py | tests: backend/tests/pipeline (2 report tests) + live run 20/21 | shipped check: no
