@@ -41,6 +41,7 @@ In flight: Phase 1 wave 2 issues (queue #1). Open owner picks: C (Hetzner), D (S
 - 2026-12-18 Pick A: stack approved: Python 3.12 + FastAPI in Docker on Hetzner, Caddy; deps fastapi, uvicorn, python-multipart, pillow, numpy, opencv-python-headless, google-genai, httpx (owner: "approve the stack", chat; relayed on #1). Details: `docs/phase1-plan.md` section 1.
 - 2026-12-18 Dev-only tools pytest and ruff approved (owner: "Add pytest and ruff", chat; relayed on #1).
 - 2026-12-18 Retake sentences added to the brief's list: cut off: "Part of the painting is outside the photo. Please step back a little so the whole painting fits, with some wall around it."; too bright: "The photo is too bright. Please move away from strong sunlight or lamps, and turn the flash off." (owner: "Use both", chat; relayed https://github.com/sabihusman/shuaib-collection/issues/1#issuecomment-7857940119).
+- 2026-12-18 White balance: measured and counted toward the retake decision, never applied; overrides `docs/brief.md` Phase 1 item 2f for white balance only (owner: "Option A", chat; relayed https://github.com/sabihusman/shuaib-collection/issues/1#issuecomment-7859455447). Reason: a warm off-white wall read as a light cast pushed "Stillness" bluer (dE 16.1 -> 18.5 vs the approved copy).
 - 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
 
 ## Open work
