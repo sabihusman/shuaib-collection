@@ -1,0 +1,1 @@
+(next) Pipeline process(): load, Gemini, hard rejects, crop, measure, 10% rule, capped fixes; owner retake sentences; manual status for our failures | files: backend/pipeline/__init__.py backend/pipeline/guidance.py backend/tests/pipeline/test_process.py | tests: backend/tests/pipeline (14 process tests) + live run on both test photos | shipped check: no
