@@ -11,7 +11,7 @@ Secrets: `GEMINI_API_KEY` only in `.env` on the owner's machine (git-ignored) an
 Paths: INDEX `docs/INDEX.md` | CODEMAP `docs/CODEMAP.md` | AREAS `docs/AREAS.md` | log `docs/log/` | scripts settings `docs/workflow.json` | gate: `python .claude/skills/multi-ai-workflow/scripts/gate.py` (backend venv first on PATH)
 Structure: areas as modules on   split list: files over 400 lines or in 3 conflicts per month
 Queue: engine captain   cap 3   batch none   cross-check on   merge go-ahead none (owner go-ahead per PR, see Rules)   review-exempt hot files none   slot timeout 2h
-Tests: T0 none yet (first backend PR adds lint + unit; first web PR adds lint + types) | T1 T0 + pipeline acceptance tests on owner-held photos (run locally, results posted) | T2 none yet   budget 10 min   targets: phone width 375 px, desktop 1280 px   shared resources: Gemini API key quota, Hetzner server
+Tests: T0 json + ruff + pytest for changed areas (owner-held photo tests run when `PHOTOS_DIR` is set; live Gemini tests when `GEMINI_API_KEY` is set) | T1 T0 + pipeline acceptance tests on owner-held photos (run locally, results posted) | T2 none yet   budget 10 min   targets: phone width 375 px, desktop 1280 px   shared resources: Gemini API key quota, Hetzner server
 Shipping: none yet. Phase 1 shipped = backend running on Hetzner (upload page + pipeline + Shopify drafts); Phase 2 shipped = custom theme published on Shopify | check: owner uploads one photo from a phone and sees the draft in Shopify | revert: redeploy previous backend image / republish previous theme from the Shopify theme library
 Rhythm: work check-in 60 min, quiet hours 00:00-09:00 every 2 h   queue issue rotation weekly Monday or 200 comments   roll call every 4 h while queue open   stale 4 h   stuck 2 h   owner status: comment on queue issue, daily 17:00 and whenever something needs the owner   time zone CT (America/Chicago)
 CI runners: none (public repo: GitHub's machines only, never a self-hosted runner; no CI workflows yet)
@@ -23,8 +23,8 @@ Privacy: owner-held files (paintings, test photos, handoff mockup) live outside 
 ## State
 
 Shipped: nothing.
-Merged: workflow setup; owner picks recorded (#2). Log fragments up to #2 folded here and archived in `docs/log/archive/`.
-In flight: Phase 1 wave 1 issues #3-#7 (queue #1). Open owner picks: C, D (`docs/phase1-plan.md` section 7).
+Merged: workflow setup; owner picks (#2, #8); skill 2026-12-18a (#11); backend scaffold (#9); Phase 1 wave 1: measure + 10% cap (#12), colour (#13), crop (#14), Gemini assess (#15); AREAS fix (#10). Log fragments folded here and archived in `docs/log/archive/`.
+In flight: Phase 1 wave 2 issues (queue #1). Open owner picks: C (Hetzner), D (Shopify colour test), lock file, triptych as one or three artworks.
 
 ## Rules (owner picks; dated; only these override the skill)
 
@@ -40,13 +40,14 @@ In flight: Phase 1 wave 1 issues #3-#7 (queue #1). Open owner picks: C, D (`docs
 - 2026-12-18 Team keeps Duet and Google AI Studio (Gemini seat, now also a builder); captain assigns builder work across Codex, Duet, Muse and Gemini by usage capacity (owner: "keeping duet on as well as google ai studio. Use either or all depending on usage capacity", chat; relayed on #1).
 - 2026-12-18 Pick A: stack approved: Python 3.12 + FastAPI in Docker on Hetzner, Caddy; deps fastapi, uvicorn, python-multipart, pillow, numpy, opencv-python-headless, google-genai, httpx (owner: "approve the stack", chat; relayed on #1). Details: `docs/phase1-plan.md` section 1.
 - 2026-12-18 Dev-only tools pytest and ruff approved (owner: "Add pytest and ruff", chat; relayed on #1).
+- 2026-12-18 Retake sentences added to the brief's list: cut off: "Part of the painting is outside the photo. Please step back a little so the whole painting fits, with some wall around it."; too bright: "The photo is too bright. Please move away from strong sunlight or lamps, and turn the flash off." (owner: "Use both", chat; relayed https://github.com/sabihusman/shuaib-collection/issues/1#issuecomment-7857940119).
 - 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
 
 ## Open work
 
 - Queue issue: #1 (live state in its body).
 - Owner picks: `docs/phase1-plan.md` section 7.
-- Phase 1 wave 1: #3 scaffold, #4 colour, #5 assess, #6 crop, #7 measure + cap.
+- Phase 1 wave 1 done (#3-#7). Wave 2: see queue #1.
 
 ## Reference
 
