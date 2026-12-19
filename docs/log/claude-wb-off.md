@@ -1,0 +1,1 @@
+(next) White balance measured and counted for retake, never applied (owner pick A) | files: backend/pipeline/cap.py backend/tests/pipeline/test_cap.py backend/tests/pipeline/test_measure.py | tests: backend/tests/pipeline (33) | shipped check: no

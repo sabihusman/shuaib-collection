@@ -1,11 +1,12 @@
 """The 10% rule: decide by raw need, apply corrections clamped to +/-10% each.
 
 The one place a correction is clamped. Every applied value passes through ``_clamp``.
+White balance is measured and counts toward the retake decision, but is never applied
+(owner pick "Option A", 2026-12-18): a warm painted wall looks like a light cast, and
+"correcting" it shifted a painting's own colours. Lighting colour is fixed by a retake.
 """
 
 from __future__ import annotations
-
-import math
 
 import numpy as np
 from PIL import Image
@@ -31,15 +32,7 @@ def apply_capped(crop: Image.Image, m: Measurements) -> tuple[Image.Image, dict]
     raw = m.as_dict()
     applied: dict[str, float] = {}
 
-    means = m.details.get("wb_means")
-    if means is not None and raw["wb"] > 0:
-        means = np.asarray(means, dtype=np.float64)
-        ratio = means.max() / means.min()
-        alpha = 1.0 if raw["wb"] <= CAP_PCT else math.log(1 + CAP) / math.log(ratio)
-        x = x * (means.mean() / means) ** alpha
-        applied["wb"] = _clamp((ratio**alpha - 1) * 100)
-    else:
-        applied["wb"] = 0.0
+    applied["wb"] = 0.0  # measured for the retake decision only; never applied
 
     applied["brightness"] = _clamp(raw["brightness"])
     x = x * (1 + applied["brightness"] / 100)
