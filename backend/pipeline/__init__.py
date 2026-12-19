@@ -1,7 +1,9 @@
 """pipeline area: turn an uploaded photo into a decision. Entry point: ``process``.
 
 Gemini judges; code corrects. Order (first failure wins): load as sRGB, Gemini check,
-hard rejects, crop and straighten, measure photo faults, the 10% rule, apply capped fixes.
+hard rejects, crop and straighten, measure photo faults, the 10% rule, the exposure rule
+(owner pick 2026-12-18: Gemini and the wall check agree it is too dark or too bright by more
+than 10%), apply capped fixes.
 A failure on our side (unreadable file, Gemini down) is "manual": Shuaib still gets the
 thank-you and the admins look at it. Only the photographer's faults ask for a retake.
 """
@@ -13,7 +15,7 @@ from dataclasses import dataclass, field
 from PIL import Image
 
 from assess import AssessError, assess
-from pipeline.cap import apply_capped, over_cap
+from pipeline.cap import CAP_PCT, apply_capped, over_cap
 from pipeline.colour import load_srgb
 from pipeline.crop import TooFar, fit_size, refine_corners, to_pixels, warp
 from pipeline.guidance import SENTENCES, THANKS, message_for
@@ -69,6 +71,15 @@ def _issue_from_measurements(worst_issue: str, raw: dict[str, float]) -> str:
     return "too_bright"  # colour cast: usually lamp light
 
 
+def _exposure_retake(exposure: str, brightness_pct: float) -> str | None:
+    """Both judges agree the exposure is off by more than the cap: ask for a retake."""
+    if exposure == "too_dark" and brightness_pct > CAP_PCT:
+        return "too_dark"
+    if exposure == "too_bright" and brightness_pct < -CAP_PCT:
+        return "too_bright"
+    return None
+
+
 def process(raw: bytes, assessor=assess) -> Result:
     """Decide what happens to one uploaded photo. Never raises for bad input or Gemini trouble."""
     report: dict = {}
@@ -105,6 +116,11 @@ def process(raw: bytes, assessor=assess) -> Result:
     if len(over) >= RETAKE_SETTINGS:
         issue = _issue_from_measurements(a.worst_issue, m.as_dict())
         return _retake(issue, report, f"{len(over)} settings need more than 10%: {over}")
+    exposure_issue = _exposure_retake(a.exposure, m.brightness_pct)
+    if exposure_issue:
+        return _retake(exposure_issue, report, (
+            f"Gemini says {a.exposure} and the wall check needs "
+            f"{m.brightness_pct:+.0f}% brightness"))
 
     processed, applied = apply_capped(crop, m)
     report["applied"] = applied

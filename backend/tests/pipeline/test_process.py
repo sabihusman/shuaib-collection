@@ -134,6 +134,27 @@ def test_three_faults_mean_retake(worst, issue):
     assert len(r.report["over_cap"]) >= 3
 
 
+@pytest.mark.parametrize(
+    "darken, exposure, issue",
+    [(0.6**2.2, "too_dark", "too_dark"), (3.5, "too_bright", "too_bright")],
+    ids=["dark", "bright"],
+)
+def test_exposure_retake_when_gemini_and_wall_agree(darken, exposure, issue):
+    r = run(photo_bytes(darken=darken), answer(exposure=exposure))
+    assert (r.status, r.issue, r.message) == ("retake", issue, OWNER_SENTENCES[issue])
+    assert exposure in r.report["reason"]
+
+
+def test_dark_photo_is_not_rejected_on_the_wall_check_alone():
+    r = run(photo_bytes(darken=0.6**2.2), answer(exposure="ok"))
+    assert r.issue != "too_dark"
+
+
+def test_gemini_alone_does_not_reject_a_normal_photo(good_photo):
+    r = run(good_photo, answer(exposure="too_dark"))
+    assert r.status == "accepted"
+
+
 def test_good_photo_is_accepted(good_photo):
     r = run(good_photo, answer())
     assert (r.status, r.issue, r.message) == ("accepted", "none", THANKS)
