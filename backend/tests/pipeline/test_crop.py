@@ -95,3 +95,18 @@ def test_to_pixels_maps_the_scale_ends_to_image_corners():
 def test_order_corners_fixes_any_order():
     shuffled = QUAD[[2, 0, 3, 1]]
     assert np.array_equal(order_corners(shuffled), QUAD)
+
+
+def test_textured_corners_do_not_pull_good_points_inward():
+    """Gemini's corners already within 2 px; busy texture near the corners must not move them."""
+    rng = np.random.default_rng(11)
+    tiles = rng.integers(0, 256, (25, 35, 3)).astype(np.uint8)
+    paint = cv2.resize(tiles, (1400, 1000), interpolation=cv2.INTER_NEAREST)
+    pad = 150
+    photo = np.full((1000 + 2 * pad, 1400 + 2 * pad, 3), 185, np.uint8)
+    photo[pad:pad + 1000, pad:pad + 1400] = paint
+    true = np.array([[pad, pad], [pad + 1400, pad], [pad + 1400, pad + 1000], [pad, pad + 1000]],
+                    dtype=float)
+    rough = true + np.array([[1.5, -1.0], [-2.0, 1.0], [1.0, 1.5], [-1.5, -2.0]])
+    refined = refine_corners(Image.fromarray(photo, "RGB"), rough)
+    assert np.linalg.norm(refined - true, axis=1).max() <= 3
