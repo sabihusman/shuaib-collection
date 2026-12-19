@@ -219,13 +219,30 @@ def build_report(photos: Path, out: Path, assessor=assess) -> list[Outcome]:
     return outcomes
 
 
+REPO = Path(__file__).resolve().parents[2]
+
+
+def safe_out(path: Path) -> Path:
+    """Only .html files, and inside the repo only under private/ (git-ignored)."""
+    out = path.resolve()
+    if out.suffix.lower() != ".html":
+        raise ValueError(f"--out must be an .html file: {out}")
+    if out.is_relative_to(REPO) and not out.is_relative_to(REPO / "private"):
+        raise ValueError(f"--out inside the repo must be under private/: {out}")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--photos", required=True, type=Path)
-    parser.add_argument("--out", default=Path("private/report/acceptance.html"), type=Path)
+    parser.add_argument("--out", default=REPO / "private/report/acceptance.html", type=Path)
     args = parser.parse_args(argv)
-    outcomes = build_report(args.photos, args.out)
-    print(f"{sum(o.ok for o in outcomes)} of {len(outcomes)} as expected -> {args.out}")
+    try:
+        out = safe_out(args.out)
+    except ValueError as exc:
+        parser.error(str(exc))
+    outcomes = build_report(args.photos, out)
+    print(f"{sum(o.ok for o in outcomes)} of {len(outcomes)} as expected -> {out}")
     return 0
 
 

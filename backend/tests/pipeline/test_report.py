@@ -5,7 +5,7 @@ import pytest
 from PIL import Image
 
 from assess.client import Assessment
-from pipeline.report import BORDER_FRAC, build_report, ciede2000, on_border
+from pipeline.report import BORDER_FRAC, REPO, build_report, ciede2000, on_border, safe_out
 
 # Sharma, Wu, Dalal (2005) CIEDE2000 test data, pairs 1-3 and 7.
 SHARMA = [
@@ -56,10 +56,21 @@ def test_report_has_every_case_and_a_summary(photos, tmp_path):
     page = out.read_text(encoding="utf-8")
     assert len(outcomes) == 2 + 3 + 2  # wall, table, three bad copies, two paintings
     assert page.count("<section") == len(outcomes)
-    assert "cases as expected" in page and "what Shuaib sees" in page
+    assert "cases as expected" in page
+    assert "what Shuaib sees" in page
     paintings = [o for o in outcomes if o.case.reference is not None]
-    assert all(o.status == "accepted" and o.ok for o in paintings)
-    assert all(o.delta_e is not None and o.delta_e < 2 for o in paintings)
+    assert all(o.status == "accepted" for o in paintings)
+    assert all(o.ok for o in paintings)
+    assert all(o.delta_e is not None for o in paintings)
+    assert all(o.delta_e < 2 for o in paintings)
     table = next(o for o in outcomes if o.case.name == "Table photo")
     assert not table.ok  # the fake says nothing is cut off, so the report flags it red
     assert "class=bad" in page
+
+
+def test_output_path_is_restricted(tmp_path):
+    assert safe_out(tmp_path / "r.html") == (tmp_path / "r.html").resolve()
+    assert safe_out(REPO / "private" / "report" / "r.html").name == "r.html"
+    for bad in (tmp_path / "r.txt", REPO / "backend" / "r.html", REPO / "r.html"):
+        with pytest.raises(ValueError):
+            safe_out(bad)
