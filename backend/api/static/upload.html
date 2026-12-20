@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Send a painting</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #f6f2ea; color: #1f1b16;
+    font: 22px/1.45 Georgia, "Times New Roman", serif;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 24px 20px calc(32px + env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 520px; margin: 0 auto; }
+  .say { font-size: 1.35em; margin: 0 0 1.2em; min-height: 3em; }
+  .big {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 96px; padding: 20px; border: 0; border-radius: 18px;
+    background: #6b2d1f; color: #fff; font: inherit; font-size: 1.15em; text-align: center;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .big:active { background: #4f2016; }
+  .big:focus-visible { outline: 4px solid #c9a227; outline-offset: 4px; }
+  .file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .file:focus-visible + .big { outline: 4px solid #c9a227; outline-offset: 4px; }
+  .busy .big, .done .pick { display: none; }
+  .again { display: none; }
+  .done .again { display: flex; }
+</style>
+</head>
+<body>
+<main id="ui">
+  <p class="say" id="say" role="status" aria-live="polite"></p>
+  <form id="form" class="pick" method="post" enctype="multipart/form-data">
+    <input class="file" id="photo" name="photo" type="file" accept="image/*">
+    <label class="big" for="photo">Send a painting photo</label>
+    <button type="submit" hidden>Send</button>
+  </form>
+  <button class="big again" id="again" type="button">Send another</button>
+</main>
+<script>
+(function () {
+  var ui = document.getElementById("ui"), say = document.getElementById("say");
+  var form = document.getElementById("form"), photo = document.getElementById("photo");
+  var url = location.pathname.replace(/\/+$/, "") + "/photo";
+  form.action = url;
+
+  function show(state, text) { ui.className = state; say.textContent = text; }
+
+  function send() {
+    if (!photo.files.length) return;
+    var data = new FormData();
+    data.append("photo", photo.files[0]);
+    show("busy", "Sending, please wait\u2026");
+    fetch(url, { method: "POST", body: data, credentials: "omit" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { show("done", j.message); })
+      .catch(function () { show("done", "Sorry, that did not send. Please try again."); });
+  }
+
+  photo.addEventListener("change", send);
+  form.addEventListener("submit", function (e) { e.preventDefault(); send(); });
+  document.getElementById("again").addEventListener("click", function () {
+    form.reset(); show("", ""); photo.click();
+  });
+})();
+</script>
+</body>
+</html>
