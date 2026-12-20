@@ -28,7 +28,7 @@ from pipeline.guidance import THANKS
 MAX_PROCESS_BYTES = 50 * 1024 * 1024  # bigger files are kept, not processed
 RATE_LIMIT = 30  # uploads per token per window
 RATE_WINDOW_S = 3600
-WAIT_MESSAGE = "Please wait a few minutes and try again."  # proposed; owner to confirm
+WAIT_MESSAGE = "Please wait a few minutes and try again."  # owner approved 2026-12-20
 MIN_TOKEN_LEN = 16
 
 _PAGE = (Path(__file__).parent / "static" / "upload.html").read_text(encoding="utf-8")
