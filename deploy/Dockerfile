@@ -10,9 +10,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # Runtime dependencies straight from pyproject.toml (dev tools are not installed).
+# Ready-built wheels only, so no package's setup script runs during the build.
 COPY pyproject.toml ./
-RUN python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml','rb'))['project']['dependencies']))" > /tmp/requirements.txt \
- && pip install -r /tmp/requirements.txt \
+RUN python -c "import tomllib; \
+deps = tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']; \
+print('\n'.join(deps))" > /tmp/requirements.txt \
+ && pip install --only-binary :all: -r /tmp/requirements.txt \
  && rm /tmp/requirements.txt
 
 # Source only: no tests, no caches.
