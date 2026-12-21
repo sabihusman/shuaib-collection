@@ -21,7 +21,7 @@ from typing import Annotated
 from fastapi import FastAPI, File, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 
-from api import db, storage
+from api import db, review, storage
 from pipeline import Result, process
 from pipeline.guidance import THANKS
 
@@ -96,6 +96,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(review.router)
 
 
 def _token_ok(request: Request, token: str) -> bool:
