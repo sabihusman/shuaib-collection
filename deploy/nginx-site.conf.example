@@ -1,0 +1,43 @@
+# Template for the go-live issue. Not installed anywhere yet.
+# Replace shuaib.example.com with the chosen address and point the certificate lines at the
+# certificate made for it (same method the other sites on the server use).
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name shuaib.example.com;
+
+    location /.well-known/acme-challenge/ { root /var/www/html; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name shuaib.example.com;
+
+    ssl_certificate     /path/to/fullchain.pem;
+    ssl_certificate_key /path/to/privkey.pem;
+
+    client_max_body_size 60m;   # phone photos are 5-12 MB; the app keeps but skips files over 50 MB
+    proxy_read_timeout 120s;    # the Gemini check takes 5-15 s
+    proxy_send_timeout 120s;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    # The upload link carries its secret in the path: keep it out of the web server's log.
+    location /u/ {
+        access_log off;
+        proxy_pass http://127.0.0.1:8020;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8020;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
