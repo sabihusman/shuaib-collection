@@ -9,14 +9,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Runtime dependencies straight from pyproject.toml (dev tools are not installed).
-# Ready-built wheels only, so no package's setup script runs during the build.
-COPY pyproject.toml ./
-RUN python -c "import tomllib; \
+# Runtime dependencies: exact versions with sha256 hashes from backend/requirements.lock
+# (made by deploy/lock.sh from pyproject.toml). Ready-built wheels only, so no package's
+# setup script runs; a changed or tampered download fails the hash check.
+COPY pyproject.toml requirements.lock ./
+RUN pip install --require-hashes --only-binary :all: --no-deps -r requirements.lock \
+ && pip check \
+ && python -c "import importlib.metadata as m, re, tomllib; \
 deps = tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']; \
-print('\n'.join(deps))" > /tmp/requirements.txt \
- && pip install --only-binary :all: -r /tmp/requirements.txt \
- && rm /tmp/requirements.txt
+[m.version(re.split('[<>=!~; ]', d)[0]) for d in deps]"
 
 # Source only: no tests, no caches.
 COPY api ./api
