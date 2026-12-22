@@ -11,6 +11,8 @@
   - `backend/pyproject.toml` — dependencies, pytest and ruff settings
   - `backend/shop/` — Shopify Admin API: create draft products; entry create_draft()
   - `backend/tests/` — pytest suite, one folder per area; conftest has photos_dir fixture
+- `deploy/` — server packaging: Dockerfile, compose, settings template, nginx template, `lock.sh` for `backend/requirements.lock`; steps in `deploy/README.md`
+  - `deploy/compose.yaml` — runs the backend container on 127.0.0.1:8020 with uploads in a host folder (entry point)
 - `docs/` — project docs: brief, plan, index files
   - `docs/INDEX.md` — start here: settings, owner rules, state, pointers
   - `docs/log/` — one log fragment per PR

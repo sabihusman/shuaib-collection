@@ -23,8 +23,8 @@ Privacy: owner-held files (paintings, test photos, handoff mockup) live outside 
 ## State
 
 Shipped: nothing.
-Merged: workflow setup; owner picks (#2, #8, #16, #27); skill 2026-12-18a (#11); backend scaffold (#9); AREAS fix (#10); Phase 1 wave 1: measure + 10% cap (#12), colour (#13), crop (#14), Gemini assess (#15); Phase 1 wave 2: `process()` + owner sentences (#21), white balance measured never applied (#23), acceptance report 21/21 (#25), exposure retake (#28), corner refinement keeps good corners (#29), upload page + endpoint (#30), before/after review pages (#31). Log fragments folded here and archived in `docs/log/archive/`.
-In flight: nothing. Phase 1 code that needs no owner input is done; not yet written: Shopify drafts issue (needs the Shopify Admin API token) and deploy-to-Hetzner issue (needs pick C). Open owner picks: C (Hetzner), D (Shopify colour test), lock file, triptych as one or three artworks, relayed picks on/off.
+Merged: workflow setup; owner picks (#2, #8, #16, #27); skill 2026-12-18a (#11); backend scaffold (#9); AREAS fix (#10); Phase 1 wave 1: measure + 10% cap (#12), colour (#13), crop (#14), Gemini assess (#15); Phase 1 wave 2: `process()` + owner sentences (#21), white balance measured never applied (#23), acceptance report 21/21 (#25), exposure retake (#28), corner refinement keeps good corners (#29), upload page + endpoint (#30), before/after review pages (#31), docs (#32); deploy package: backend container + locked dependencies (#34). Log fragments folded here and archived in `docs/log/archive/`.
+In flight: nothing. Phase 1 code that needs no owner input is done; not yet written: Shopify drafts issue (needs the Shopify Admin API token) and deploy-to-Hetzner issue (needs pick C). Open owner picks: C (Hetzner web address; SSH access works since 2026-12-21), D (Shopify colour test), triptych as one or three artworks, relayed picks on/off.
 
 ## Rules (owner picks; dated; only these override the skill)
 
@@ -45,6 +45,7 @@ In flight: nothing. Phase 1 code that needs no owner input is done; not yet writ
 - 2026-12-18 Exposure retake: when Gemini says too dark (or too bright) and the wall check agrees the brightness is off by more than 10%, retake with the matching owner sentence; adds to `docs/brief.md` Phase 1 item 2g (owner: "Option A", chat; relayed https://github.com/sabihusman/shuaib-collection/issues/1#issuecomment-7860161847).
 - 2026-12-18 Repo is public. Paintings, test photos and the handoff mockup stay out of it (owner, chat 2026-12-18).
 - 2026-12-20 Upload page wording approved: over the hourly limit "Please wait a few minutes and try again."; while sending "Sending, please wait…"; if the upload does not reach the server "Sorry, that did not send. Please try again." (owner: "Approve and merge", chat, on PR #30; relayed https://github.com/sabihusman/shuaib-collection/issues/1#issuecomment-7883273989).
+- 2026-12-21 Lock file: runtime dependencies are installed from `backend/requirements.lock` (exact versions + sha256 hashes, made by `deploy/lock.sh` with pip only); dependency changes edit `pyproject.toml` and regenerate the lock in the same PR (owner: "Lock the versions", chat; relayed https://github.com/sabihusman/shuaib-collection/issues/1#issuecomment-7901586035).
 
 ## Open work
 
