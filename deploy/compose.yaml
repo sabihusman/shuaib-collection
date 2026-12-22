@@ -1,0 +1,45 @@
+# Start:  docker compose -f deploy/compose.yaml up -d --build
+# Settings come from deploy/.env (git-ignored); deploy/env.example lists them.
+name: shuaib
+
+services:
+  shuaib:
+    build:
+      context: ../backend
+      dockerfile: ../deploy/Dockerfile
+    image: shuaib-backend:local
+    env_file: .env
+    environment:
+      STORAGE_DIR: /data
+    ports:
+      - "127.0.0.1:${SHUAIB_PORT:-8020}:8000" # only reachable through the web server on the host
+    volumes:
+      - "${SHUAIB_DATA:-/srv/shuaib}:/data" # originals, processed images, uploads.sqlite
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m # large uploads are spooled here before they are saved
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      # Any HTTP answer (401/503 from /review) means the app is up; no answer means it is not.
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import urllib.error, urllib.request
+          try:
+              urllib.request.urlopen("http://127.0.0.1:8000/review", timeout=5)
+          except urllib.error.HTTPError:
+              pass
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
